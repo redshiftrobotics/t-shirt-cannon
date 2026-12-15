@@ -77,29 +77,27 @@ public class RobotContainer {
 
     switch (Constants.getRobot()) {
       case CANNON_BOT:
-        drive =
-            new Drive(
-                new GyroIOPigeon2(DriveConstants.GYRO_CAN_ID),
-                new ModuleIOSparkMax(DriveConstants.FRONT_LEFT_MODULE_CONFIG),
-                new ModuleIOSparkMax(DriveConstants.FRONT_RIGHT_MODULE_CONFIG),
-                new ModuleIOSparkMax(DriveConstants.BACK_LEFT_MODULE_CONFIG),
-                new ModuleIOSparkMax(DriveConstants.BACK_RIGHT_MODULE_CONFIG));
-        reservoirTank = new ReservoirTank(new ReservoirIOHardware());
-        gatewayTank = new GatewayTank(new GatewayIOHardware());
-        firingTube =
-            new FiringTube(
-                new CannonIOHardware(CannonConstants.MIDDLE_FIRING_TUBE_SOLENOID_CHANNEL), "Main");
+        drive = new Drive(
+            new GyroIOPigeon2(DriveConstants.GYRO_CAN_ID),
+            new ModuleIOSparkMax(DriveConstants.FRONT_LEFT_MODULE_CONFIG),
+            new ModuleIOSparkMax(DriveConstants.FRONT_RIGHT_MODULE_CONFIG),
+            new ModuleIOSparkMax(DriveConstants.BACK_LEFT_MODULE_CONFIG),
+            new ModuleIOSparkMax(DriveConstants.BACK_RIGHT_MODULE_CONFIG));
+        reservoirTank = new ReservoirTank(new ReservoirIOSim());
+        gatewayTank = new GatewayTank(new GatewayIOSim());
+        // firingTube = new FiringTube(new CannonIOHardware(CannonConstants.MIDDLE_FIRING_TUBE_SOLENOID_CHANNEL), "Main");
+        firingTube = new FiringTube(new CannonIOSim(), "Main");
         break;
 
       case SIM_BOT:
         // Sim robot, instantiate physics sim IO implementations
-        drive =
-            new Drive(
-                new GyroIO() {},
-                new ModuleIOSim(DriveConstants.FRONT_LEFT_MODULE_CONFIG),
-                new ModuleIOSim(DriveConstants.FRONT_RIGHT_MODULE_CONFIG),
-                new ModuleIOSim(DriveConstants.BACK_LEFT_MODULE_CONFIG),
-                new ModuleIOSim(DriveConstants.BACK_RIGHT_MODULE_CONFIG));
+        drive = new Drive(
+            new GyroIO() {
+            },
+            new ModuleIOSim(DriveConstants.FRONT_LEFT_MODULE_CONFIG),
+            new ModuleIOSim(DriveConstants.FRONT_RIGHT_MODULE_CONFIG),
+            new ModuleIOSim(DriveConstants.BACK_LEFT_MODULE_CONFIG),
+            new ModuleIOSim(DriveConstants.BACK_RIGHT_MODULE_CONFIG));
         reservoirTank = new ReservoirTank(new ReservoirIOSim());
         gatewayTank = new GatewayTank(new GatewayIOSim());
         firingTube = new FiringTube(new CannonIOSim(), "Main");
@@ -116,9 +114,8 @@ public class RobotContainer {
                 new ModuleIO() {});
         reservoirTank = new ReservoirTank(new ReservoirIOHardware());
         gatewayTank = new GatewayTank(new GatewayIOHardware());
-        firingTube =
-            new FiringTube(
-                new CannonIOHardware(CannonConstants.MIDDLE_FIRING_TUBE_SOLENOID_CHANNEL), "Main");
+        firingTube = new FiringTube(
+            new CannonIOHardware(CannonConstants.MIDDLE_FIRING_TUBE_SOLENOID_CHANNEL), "Main");
         break;
 
       default:
@@ -155,9 +152,8 @@ public class RobotContainer {
     dashboard.addChooser("Auto Chooser", autoChooser);
 
     // Configure LEDs
-    ledPatternChooser =
-        new LoggedDashboardChooser<>(
-            "LED Pattern Chooser", new SendableChooser<BlinkenLEDPattern>());
+    ledPatternChooser = new LoggedDashboardChooser<>(
+        "LED Pattern Chooser", new SendableChooser<BlinkenLEDPattern>());
     configureLEDs(ledPatternChooser);
     dashboard.addChooser("LED Pattern Chooser", ledPatternChooser);
 
@@ -183,6 +179,15 @@ public class RobotContainer {
 
     // Configure the button bindings
     configureSingleController();
+  }
+
+  /**
+   * Use this to pass the autonomous command to the main {@link Robot} class.
+   *
+   * @return the command to run in autonomous
+   */
+  public Command getAutonomousCommand() {
+    return autoChooser.get();
   }
 
   private void configureAlertTriggers() {
@@ -509,14 +514,5 @@ public class RobotContainer {
         "Drive SysId (Dynamic Forward)", drive.sysIdDynamic(SysIdRoutine.Direction.kForward));
     autoChooser.addOption(
         "Drive SysId (Dynamic Reverse)", drive.sysIdDynamic(SysIdRoutine.Direction.kReverse));
-  }
-
-  /**
-   * Use this to pass the autonomous command to the main {@link Robot} class.
-   *
-   * @return the command to run in autonomous
-   */
-  public Command getAutonomousCommand() {
-    return autoChooser.get();
   }
 }
