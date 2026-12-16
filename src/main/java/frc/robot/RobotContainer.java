@@ -71,7 +71,7 @@ public class RobotContainer {
   private final Alert tuningModeActiveAlert =
       new Alert("Tuning mode active, do not use in real event.", AlertType.kWarning);
 
-  /** The container for the robot. Contains subsystems, OI devices, and commands. */
+  /** The container for the robot. Contains subsystems, IO devices, and commands. */
   public RobotContainer() {
     led = new LEDSubsystem(LEDConstants.PWM_PORTS);
 
@@ -85,7 +85,8 @@ public class RobotContainer {
             new ModuleIOSparkMax(DriveConstants.BACK_RIGHT_MODULE_CONFIG));
         reservoirTank = new ReservoirTank(new ReservoirIOSim());
         gatewayTank = new GatewayTank(new GatewayIOSim());
-        // firingTube = new FiringTube(new CannonIOHardware(CannonConstants.MIDDLE_FIRING_TUBE_SOLENOID_CHANNEL), "Main");
+        // firingTube = new FiringTube(new
+        // CannonIOHardware(CannonConstants.MIDDLE_FIRING_TUBE_SOLENOID_CHANNEL), "Main");
         firingTube = new FiringTube(new CannonIOSim(), "Main");
         break;
 
@@ -114,8 +115,9 @@ public class RobotContainer {
                 new ModuleIO() {});
         reservoirTank = new ReservoirTank(new ReservoirIOHardware());
         gatewayTank = new GatewayTank(new GatewayIOHardware());
-        firingTube = new FiringTube(
-            new CannonIOHardware(CannonConstants.MIDDLE_FIRING_TUBE_SOLENOID_CHANNEL), "Main");
+        firingTube =
+            new FiringTube(
+                new CannonIOHardware(CannonConstants.MIDDLE_FIRING_TUBE_SOLENOID_CHANNEL), "Main");
         break;
 
       default:
@@ -152,8 +154,9 @@ public class RobotContainer {
     dashboard.addChooser("Auto Chooser", autoChooser);
 
     // Configure LEDs
-    ledPatternChooser = new LoggedDashboardChooser<>(
-        "LED Pattern Chooser", new SendableChooser<BlinkenLEDPattern>());
+    ledPatternChooser =
+        new LoggedDashboardChooser<>(
+            "LED Pattern Chooser", new SendableChooser<BlinkenLEDPattern>());
     configureLEDs(ledPatternChooser);
     dashboard.addChooser("LED Pattern Chooser", ledPatternChooser);
 

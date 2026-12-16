@@ -12,7 +12,7 @@ import org.littletonrobotics.junction.Logger;
  * Subsystem of t-shirt cannon robot representing the gateway tank and the value which fills it,
  * along with the sensors on the gateway tank.
  */
-public class GatewayTank extends SubsystemBase {
+public class GatewayTank extends SubsystemBase { // shot tank
 
   private final GatewayIO io;
   private final GatewayIOInputsAutoLogged inputs = new GatewayIOInputsAutoLogged();
