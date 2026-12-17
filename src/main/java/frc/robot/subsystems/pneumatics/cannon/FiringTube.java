@@ -2,6 +2,7 @@ package frc.robot.subsystems.pneumatics.cannon;
 
 import edu.wpi.first.math.filter.Debouncer;
 import edu.wpi.first.wpilibj.Timer;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import java.util.function.BooleanSupplier;
 import org.littletonrobotics.junction.Logger;
@@ -33,8 +34,11 @@ public class FiringTube extends SubsystemBase {
     io.updateInputs(inputs);
     Logger.processInputs("FiringTube" + name, inputs);
 
+    SmartDashboard.putBoolean("b_tubeIsWaitingToFire", isWaitingToFire()); // DEBUG
+    SmartDashboard.putBoolean("b_tubeFiringRequirement", fireRequirement.getAsBoolean()); // DEBUG
+
     if (isWaitingToFire() && fireRequirement.getAsBoolean()) {
-      io.open();
+      io.open(); // TODO this looks like its never getting called.
       fireTimer.restart();
       waitingToFire = false;
       isLoaded = false;
@@ -88,8 +92,9 @@ public class FiringTube extends SubsystemBase {
    *
    * @param fireRequirement the requirement for the firing tube to open
    */
-  public void setFireRequirements(BooleanSupplier fireRequirement) {
+  public FiringTube setFireRequirements(BooleanSupplier fireRequirement) {
     this.fireRequirement = fireRequirement;
+    return this;
   }
 
   /**

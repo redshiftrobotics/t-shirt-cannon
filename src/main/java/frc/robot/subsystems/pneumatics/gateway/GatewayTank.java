@@ -65,6 +65,10 @@ public class GatewayTank extends SubsystemBase { // shot tank
     return inputs.isFilling;
   }
 
+  public boolean isNotFilling() {
+    return !isFilling();
+  }
+
   /**
    * Get current pressure of gateway tank
    *

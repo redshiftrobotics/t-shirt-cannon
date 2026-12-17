@@ -4,9 +4,9 @@ import frc.robot.subsystems.pneumatics.hardwareWrappers.Transducer;
 
 public class ReservoirIOCompressorless implements ReservoirIO {
   // haha no constants file for this one
-  private static final double EMPTY_VOLTAGE = 0;
-  private static final double FULL_VOLTAGE = 0;
-  private static final double MAX_PSI = 0;
+  private static final double EMPTY_VOLTAGE = .5;
+  private static final double FULL_VOLTAGE = 4.5;
+  private static final double MAX_PSI = 160;
 
   private final Transducer pressureSensor;
 
@@ -16,7 +16,7 @@ public class ReservoirIOCompressorless implements ReservoirIO {
 
   @Override
   public void updateInputs(ReservoirIOInputs inputs) {
-    inputs.tankPSI = pressureSensor.getTankPSI( EMPTY_VOLTAGE, FULL_VOLTAGE, MAX_PSI );
+    inputs.tankPSI = pressureSensor.getTankPSI(EMPTY_VOLTAGE, FULL_VOLTAGE, MAX_PSI);
     inputs.compressorRunning = false;
   }
 

@@ -44,12 +44,16 @@ public class Transducer {
 
   /**
    * The voltage output by the transducer is linearly related to the PSI contained within the tank.
+   *
    * @param emptyVoltage The voltage output by the transducer at 0 PSI.
    * @param fullVoltage The voltage output by the transducer at the maximum PSI.
    * @param fullPSI The maximum PSI.
    * @return The PSI detected in the tank.
    */
   public double getTankPSI(double emptyVoltage, double fullVoltage, double fullPSI) {
-    return MathUtil.interpolate(0, fullPSI, MathUtil.inverseInterpolate(emptyVoltage, fullVoltage, input.getAverageVoltage()));
+    return MathUtil.interpolate(
+        0,
+        fullPSI,
+        MathUtil.inverseInterpolate(emptyVoltage, fullVoltage, input.getAverageVoltage()));
   }
 }

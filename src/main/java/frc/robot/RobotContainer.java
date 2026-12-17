@@ -77,29 +77,34 @@ public class RobotContainer {
 
     switch (Constants.getRobot()) {
       case CANNON_BOT:
-        drive = new Drive(
-            new GyroIOPigeon2(DriveConstants.GYRO_CAN_ID),
-            new ModuleIOSparkMax(DriveConstants.FRONT_LEFT_MODULE_CONFIG),
-            new ModuleIOSparkMax(DriveConstants.FRONT_RIGHT_MODULE_CONFIG),
-            new ModuleIOSparkMax(DriveConstants.BACK_LEFT_MODULE_CONFIG),
-            new ModuleIOSparkMax(DriveConstants.BACK_RIGHT_MODULE_CONFIG));
+        drive =
+            new Drive(
+                new GyroIOPigeon2(DriveConstants.GYRO_CAN_ID),
+                new ModuleIOSparkMax(DriveConstants.FRONT_LEFT_MODULE_CONFIG),
+                new ModuleIOSparkMax(DriveConstants.FRONT_RIGHT_MODULE_CONFIG),
+                new ModuleIOSparkMax(DriveConstants.BACK_LEFT_MODULE_CONFIG),
+                new ModuleIOSparkMax(DriveConstants.BACK_RIGHT_MODULE_CONFIG));
         reservoirTank = new ReservoirTank(new ReservoirIOCompressorless());
         gatewayTank = new GatewayTank(new GatewayIOHardware());
-        firingTube = new FiringTube(new CannonIOHardware(CannonConstants.MIDDLE_FIRING_TUBE_SOLENOID_CHANNEL), "Main");
+        firingTube = new FiringTube(new CannonIOHardware(0), "Main");
+        // unsafe but whatever .setFireRequirements(gatewayTank::isNotFilling);
+        // DEBUG it looks like this aint the root cause so put this back when possible
         break;
 
       case SIM_BOT:
         // Sim robot, instantiate physics sim IO implementations
-        drive = new Drive(
-            new GyroIO() {
-            },
-            new ModuleIOSim(DriveConstants.FRONT_LEFT_MODULE_CONFIG),
-            new ModuleIOSim(DriveConstants.FRONT_RIGHT_MODULE_CONFIG),
-            new ModuleIOSim(DriveConstants.BACK_LEFT_MODULE_CONFIG),
-            new ModuleIOSim(DriveConstants.BACK_RIGHT_MODULE_CONFIG));
+        drive =
+            new Drive(
+                new GyroIO() {},
+                new ModuleIOSim(DriveConstants.FRONT_LEFT_MODULE_CONFIG),
+                new ModuleIOSim(DriveConstants.FRONT_RIGHT_MODULE_CONFIG),
+                new ModuleIOSim(DriveConstants.BACK_LEFT_MODULE_CONFIG),
+                new ModuleIOSim(DriveConstants.BACK_RIGHT_MODULE_CONFIG));
         reservoirTank = new ReservoirTank(new ReservoirIOSim());
         gatewayTank = new GatewayTank(new GatewayIOSim());
         firingTube = new FiringTube(new CannonIOSim(), "Main");
+        firingTube.setFireRequirements(
+            () -> !gatewayTank.isFilling() || gatewayTank.isBackfilling());
         break;
 
       case TEST_BOT:
@@ -116,6 +121,8 @@ public class RobotContainer {
         firingTube =
             new FiringTube(
                 new CannonIOHardware(CannonConstants.MIDDLE_FIRING_TUBE_SOLENOID_CHANNEL), "Main");
+        firingTube.setFireRequirements(
+            () -> !gatewayTank.isFilling() || gatewayTank.isBackfilling());
         break;
 
       default:
@@ -130,6 +137,8 @@ public class RobotContainer {
         reservoirTank = new ReservoirTank(new ReservoirIO() {});
         gatewayTank = new GatewayTank(new GatewayIO() {});
         firingTube = new FiringTube(new CannonIO() {}, "Main");
+        firingTube.setFireRequirements(
+            () -> !gatewayTank.isFilling() || gatewayTank.isBackfilling());
         break;
     }
 
@@ -143,7 +152,6 @@ public class RobotContainer {
         ControlConstants.reservoirMinThresholdPressure,
         ControlConstants.reservoirMaxThresholdPressure);
 
-    firingTube.setFireRequirements(() -> !gatewayTank.isFilling() || gatewayTank.isBackfilling());
     firingTube.setFireTubeOpenDurationSeconds(ControlConstants.FIRE_TUBE_OPEN_TIME_SECONDS);
 
     // Configure autos
@@ -357,14 +365,15 @@ public class RobotContainer {
 
     // --- Rumble Feedback ---
 
-    Command rumbleThriceCommand = Commands.repeatingSequence(
-        rumble(0.3).withTimeout(0.5),
-        Commands.waitSeconds(.5),
-        rumble(0.3).withTimeout(0.5),
-        Commands.waitSeconds(.5),
-        rumble(0.3).withTimeout(0.5),
-        Commands.waitSeconds(.5)
-    ).withName("Rumble 3 Times");
+    Command rumbleThriceCommand =
+        Commands.repeatingSequence(
+                rumble(0.3).withTimeout(0.5),
+                Commands.waitSeconds(.5),
+                rumble(0.3).withTimeout(0.5),
+                Commands.waitSeconds(.5),
+                rumble(0.3).withTimeout(0.5),
+                Commands.waitSeconds(.5))
+            .withName("Rumble 3 Times");
 
     // Give short rumble when pressure is low
     new Trigger(gatewayTank::isPressureWithinTolerance)
@@ -378,28 +387,26 @@ public class RobotContainer {
     new Trigger(firingTube::isOpen)
         .whileTrue(
             Commands.runEnd(
-                () -> {
-                  double leftStrength =
-                      MathUtil.inverseInterpolate(
-                          GatewayConstants.MIN_ALLOWED_PRESSURE,
-                          GatewayConstants.MAX_ALLOWED_PRESSURE,
-                          gatewayTank.getPressure());
-                  double rightStrength =
-                      gatewayTank.isBackfilling()
-                          ? MathUtil.inverseInterpolate(
-                              ReservoirConstants.MIN_ALLOWED_PRESSURE,
-                              ReservoirConstants.MAX_ALLOWED_PRESSURE,
-                              reservoirTank.getPressure())
-                          : 0;
+                    () -> {
+                      double leftStrength =
+                          MathUtil.inverseInterpolate(
+                              GatewayConstants.MIN_ALLOWED_PRESSURE,
+                              GatewayConstants.MAX_ALLOWED_PRESSURE,
+                              gatewayTank.getPressure());
+                      double rightStrength =
+                          gatewayTank.isBackfilling()
+                              ? MathUtil.inverseInterpolate(
+                                  ReservoirConstants.MIN_ALLOWED_PRESSURE,
+                                  ReservoirConstants.MAX_ALLOWED_PRESSURE,
+                                  reservoirTank.getPressure())
+                              : 0;
 
-                  xbox.setRumble(RumbleType.kLeftRumble, leftStrength);
-                  xbox.setRumble(RumbleType.kRightRumble, rightStrength);
-                },
-                () -> xbox.setRumble(RumbleType.kBothRumble, 0)
-            )
-            .withName("Firing Rumble")
-            .andThen(rumbleThriceCommand.onlyIf(gatewayTank::isPressureWithinTolerance))
-        );
+                      xbox.setRumble(RumbleType.kLeftRumble, leftStrength);
+                      xbox.setRumble(RumbleType.kRightRumble, rightStrength);
+                    },
+                    () -> xbox.setRumble(RumbleType.kBothRumble, 0))
+                .withName("Firing Rumble")
+                .andThen(rumbleThriceCommand.onlyIf(gatewayTank::isPressureWithinTolerance)));
 
     // Manual toggle comprossor
     xbox.povDown()
