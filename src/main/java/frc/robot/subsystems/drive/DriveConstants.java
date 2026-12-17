@@ -34,14 +34,16 @@ public class DriveConstants {
     }
   }
 
+  public static final double SAFETY_COMPLIANCE_MULTIPLIER = 0.5; // choosen by 8-ball
+
   public static final DriveConfig DRIVE_CONFIG =
       switch (Constants.getRobot()) {
         case CANNON_BOT -> new DriveConfig(
             Units.inchesToMeters(2),
             new Translation2d(0.885, 0.885),
             new Translation2d(0.9612, 0.9612),
-            8.05968,
-            17.5);
+            8.05968* SAFETY_COMPLIANCE_MULTIPLIER,
+            17.5* SAFETY_COMPLIANCE_MULTIPLIER);
         default -> new DriveConfig(
             Units.inchesToMeters(2),
             new Translation2d(0.885, 0.885),
