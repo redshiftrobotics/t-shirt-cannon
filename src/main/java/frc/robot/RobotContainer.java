@@ -359,10 +359,19 @@ public class RobotContainer {
 
     // --- Rumble Feedback ---
 
-    // Give short rumble when pressure is good
+    Command rumbleThriceCommand = Commands.repeatingSequence(
+        rumble(0.3).withTimeout(0.5),
+        Commands.waitSeconds(.5),
+        rumble(0.3).withTimeout(0.5),
+        Commands.waitSeconds(.5),
+        rumble(0.3).withTimeout(0.5),
+        Commands.waitSeconds(.5)
+    ).withName("Rumble 3 Times");
+
+    // Give short rumble when pressure is low
     new Trigger(gatewayTank::isPressureWithinTolerance)
         .debounce(0.3, DebounceType.kFalling)
-        .onTrue(rumble(0.3).withTimeout(0.5));
+        .onTrue(rumbleThriceCommand);
 
     // Check button (when held, the controller will rumble if good)
     xbox.back().whileTrue(rumble(0.05).onlyIf(gatewayTank::isPressureWithinTolerance));
@@ -371,25 +380,28 @@ public class RobotContainer {
     new Trigger(firingTube::isOpen)
         .whileTrue(
             Commands.runEnd(
-                    () -> {
-                      double leftStrength =
-                          MathUtil.inverseInterpolate(
-                              GatewayConstants.MIN_ALLOWED_PRESSURE,
-                              GatewayConstants.MAX_ALLOWED_PRESSURE,
-                              gatewayTank.getPressure());
-                      double rightStrength =
-                          gatewayTank.isBackfilling()
-                              ? MathUtil.inverseInterpolate(
-                                  ReservoirConstants.MIN_ALLOWED_PRESSURE,
-                                  ReservoirConstants.MAX_ALLOWED_PRESSURE,
-                                  reservoirTank.getPressure())
-                              : 0;
+                () -> {
+                  double leftStrength =
+                      MathUtil.inverseInterpolate(
+                          GatewayConstants.MIN_ALLOWED_PRESSURE,
+                          GatewayConstants.MAX_ALLOWED_PRESSURE,
+                          gatewayTank.getPressure());
+                  double rightStrength =
+                      gatewayTank.isBackfilling()
+                          ? MathUtil.inverseInterpolate(
+                              ReservoirConstants.MIN_ALLOWED_PRESSURE,
+                              ReservoirConstants.MAX_ALLOWED_PRESSURE,
+                              reservoirTank.getPressure())
+                          : 0;
 
-                      xbox.setRumble(RumbleType.kLeftRumble, leftStrength);
-                      xbox.setRumble(RumbleType.kRightRumble, rightStrength);
-                    },
-                    () -> xbox.setRumble(RumbleType.kBothRumble, 0))
-                .withName("Firing Rumble"));
+                  xbox.setRumble(RumbleType.kLeftRumble, leftStrength);
+                  xbox.setRumble(RumbleType.kRightRumble, rightStrength);
+                },
+                () -> xbox.setRumble(RumbleType.kBothRumble, 0)
+            )
+            .withName("Firing Rumble")
+            .andThen(rumbleThriceCommand.onlyIf(gatewayTank::isPressureWithinTolerance))
+        );
 
     // Manual toggle comprossor
     xbox.povDown()

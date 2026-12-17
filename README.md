@@ -20,10 +20,10 @@ We chose to go with a single controller scheme for driver convince.
 
 #### Rumbles
 Controller rubles let the driver get important feedback quickly. Here are what they mean.
-* There will be a small medium lenght rumble when shot tank gets in tolerance of target pressure
 * There will be a variable rumble the entire time the cannon is firing, with the left side intensity based on shot tank power and right side intensity based on reserve tank power
 * There will be a small short rumble to confirm field relative has been reset
-* If the menu button is held amd the shot tank is within tolerance of the target PSI and the controller will rumble
+* If the menu (back) button is held & the shot tank is within tolerance of the target PSI and the controller will rumble
+* When the tank falls below pressure minimums, the controller will rumble breifly three times.
 
 #### LEDs
 The LEDs are mostly for audience viewing experience. Here the the different modes
