@@ -83,11 +83,9 @@ public class RobotContainer {
             new ModuleIOSparkMax(DriveConstants.FRONT_RIGHT_MODULE_CONFIG),
             new ModuleIOSparkMax(DriveConstants.BACK_LEFT_MODULE_CONFIG),
             new ModuleIOSparkMax(DriveConstants.BACK_RIGHT_MODULE_CONFIG));
-        reservoirTank = new ReservoirTank(new ReservoirIOSim());
-        gatewayTank = new GatewayTank(new GatewayIOSim());
-        // firingTube = new FiringTube(new
-        // CannonIOHardware(CannonConstants.MIDDLE_FIRING_TUBE_SOLENOID_CHANNEL), "Main");
-        firingTube = new FiringTube(new CannonIOSim(), "Main");
+        reservoirTank = new ReservoirTank(new ReservoirIOCompressorless());
+        gatewayTank = new GatewayTank(new GatewayIOHardware());
+        firingTube = new FiringTube(new CannonIOHardware(CannonConstants.MIDDLE_FIRING_TUBE_SOLENOID_CHANNEL), "Main");
         break;
 
       case SIM_BOT:
