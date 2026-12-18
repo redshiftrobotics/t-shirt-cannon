@@ -38,7 +38,7 @@ public class FiringTube extends SubsystemBase {
     SmartDashboard.putBoolean("b_tubeFiringRequirement", fireRequirement.getAsBoolean()); // DEBUG
 
     if (isWaitingToFire() && fireRequirement.getAsBoolean()) {
-      io.open(); // TODO this looks like its never getting called.
+      io.open();
       fireTimer.restart();
       waitingToFire = false;
       isLoaded = false;

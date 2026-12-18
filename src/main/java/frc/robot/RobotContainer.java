@@ -85,8 +85,8 @@ public class RobotContainer {
                 new ModuleIOSparkMax(DriveConstants.BACK_LEFT_MODULE_CONFIG),
                 new ModuleIOSparkMax(DriveConstants.BACK_RIGHT_MODULE_CONFIG));
         reservoirTank = new ReservoirTank(new ReservoirIOCompressorless());
-        gatewayTank = new GatewayTank(new GatewayIOHardware());
-        firingTube = new FiringTube(new CannonIOHardware(0), "Main");
+        gatewayTank = new GatewayTank(new GatewayIOHardware(0));
+        firingTube = new FiringTube(new CannonIOHardware(1), "Main"); // maybe 1?
         // unsafe but whatever .setFireRequirements(gatewayTank::isNotFilling);
         // DEBUG it looks like this aint the root cause so put this back when possible
         break;
@@ -117,7 +117,7 @@ public class RobotContainer {
                 new ModuleIO() {},
                 new ModuleIO() {});
         reservoirTank = new ReservoirTank(new ReservoirIOHardware());
-        gatewayTank = new GatewayTank(new GatewayIOHardware());
+        gatewayTank = new GatewayTank(new GatewayIOHardware(8));
         firingTube =
             new FiringTube(
                 new CannonIOHardware(CannonConstants.MIDDLE_FIRING_TUBE_SOLENOID_CHANNEL), "Main");

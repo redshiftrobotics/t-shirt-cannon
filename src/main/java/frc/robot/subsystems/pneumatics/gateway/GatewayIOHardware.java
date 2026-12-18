@@ -9,8 +9,8 @@ public class GatewayIOHardware implements GatewayIO {
   private final Solenoid solenoid;
   private final Transducer pressureSensor;
 
-  public GatewayIOHardware() {
-    solenoid = new Solenoid(PneumaticsModuleType.REVPH, 8);
+  public GatewayIOHardware(int channel) {
+    solenoid = new Solenoid(PneumaticsModuleType.REVPH, channel);
     pressureSensor = new Transducer(3);
   }
 
