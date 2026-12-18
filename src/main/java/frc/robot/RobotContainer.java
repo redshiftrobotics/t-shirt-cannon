@@ -86,8 +86,8 @@ public class RobotContainer {
                 new ModuleIOSparkMax(DriveConstants.BACK_RIGHT_MODULE_CONFIG));
         reservoirTank = new ReservoirTank(new ReservoirIOCompressorless());
         gatewayTank = new GatewayTank(new GatewayIOHardware(0));
-        firingTube = new FiringTube(new CannonIOHardware(1), "Main"); // maybe 1?
-        // unsafe but whatever .setFireRequirements(gatewayTank::isNotFilling);
+        firingTube = new FiringTube(new CannonIOHardware(1), "Main")
+        /* .setFireRequirements(gatewayTank::isNotFilling) */ ;
         // DEBUG it looks like this aint the root cause so put this back when possible
         break;
 
@@ -103,24 +103,6 @@ public class RobotContainer {
         reservoirTank = new ReservoirTank(new ReservoirIOSim());
         gatewayTank = new GatewayTank(new GatewayIOSim());
         firingTube = new FiringTube(new CannonIOSim(), "Main");
-        firingTube.setFireRequirements(
-            () -> !gatewayTank.isFilling() || gatewayTank.isBackfilling());
-        break;
-
-      case TEST_BOT:
-        // Test robot, disable IO implementations for most
-        drive =
-            new Drive(
-                new GyroIO() {},
-                new ModuleIO() {},
-                new ModuleIO() {},
-                new ModuleIO() {},
-                new ModuleIO() {});
-        reservoirTank = new ReservoirTank(new ReservoirIO() {});
-        gatewayTank = new GatewayTank(new GatewayIOHardware(8));
-        firingTube =
-            new FiringTube(
-                new CannonIOHardware(CannonConstants.MIDDLE_FIRING_TUBE_SOLENOID_CHANNEL), "Main");
         firingTube.setFireRequirements(
             () -> !gatewayTank.isFilling() || gatewayTank.isBackfilling());
         break;
@@ -147,7 +129,7 @@ public class RobotContainer {
     gatewayTank.setSimDrain(firingTube::isOpen);
 
     // Set default target pressure
-    gatewayTank.setTargetPressure(ControlConstants.shotTankDefaultPressure);
+    gatewayTank.setTargetPressure(0);
     reservoirTank.setPressureThresholds(
         ControlConstants.reservoirMinThresholdPressure,
         ControlConstants.reservoirMaxThresholdPressure);

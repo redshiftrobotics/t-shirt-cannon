@@ -42,7 +42,7 @@ public final class Constants {
 
   public static Mode getMode() {
     return switch (getRobot()) {
-      case CANNON_BOT, TEST_BOT -> RobotBase.isReal() ? Mode.REAL : Mode.REPLAY;
+      case CANNON_BOT -> RobotBase.isReal() ? Mode.REAL : Mode.REPLAY;
       case SIM_BOT -> Mode.SIM;
     };
   }
@@ -60,8 +60,7 @@ public final class Constants {
 
   public enum RobotType {
     SIM_BOT,
-    CANNON_BOT,
-    TEST_BOT,
+    CANNON_BOT
   }
 
   /** Checks whether the correct robot is selected when deploying. */

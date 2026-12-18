@@ -27,13 +27,13 @@ public class ControlConstants {
    * Starting target pressure of shot tank (Small one for firing). Sets to this pressure on A button
    * press
    */
-  public static final double shotTankDefaultPressure = 50.0;
+  public static final double shotTankDefaultPressure = 30.0;
 
   /**
    * Alternate target pressure of shot tank (Small one for firing). Sets to this pressure on X
    * button press
    */
-  public static final double shotTankSecondaryPressure = 70.0;
+  public static final double shotTankSecondaryPressure = 40.0;
 
   /**
    * Amount target pressure of shot tank (Small one for firing) will change either up or down when

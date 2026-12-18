@@ -85,7 +85,7 @@ public class GatewayTank extends SubsystemBase { // shot tank
    *
    * @return true if pressure is within tolerance range, false otherwise
    */
-  public boolean isPressureWithinTolerance() {
+  public boolean isPressureWithinTolerance() { // idk what this does
     return MathUtil.isNear(
         getPressure(),
         shotTable.getDesiredPSI(targetShotDistance),
@@ -151,11 +151,6 @@ public class GatewayTank extends SubsystemBase { // shot tank
     controller.setThresholds(lowerThreshold, upperThreshold);
 
     targetShotDistance = shotTable.getEstimatedLaunchDistance(psi);
-  }
-
-  /** Sets the setpoint pressure to none. The compressor will not activate. */
-  public void stopFilling() {
-    controller.setThresholds(0, 0);
   }
 
   // --- Sim Drain ---

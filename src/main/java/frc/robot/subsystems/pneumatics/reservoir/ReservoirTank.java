@@ -11,7 +11,9 @@ import org.littletonrobotics.junction.Logger;
  * Subsystem of t-shirt cannon robot representing the reservoir tank and its sensors and the
  * compressor which fills it.
  */
-public class ReservoirTank extends SubsystemBase {
+public class ReservoirTank
+    extends SubsystemBase { // all compressor code here is vestigial now as there is no longer a
+  // compressor on the bot
 
   private final ReservoirIO io;
   private final ReservoirIOInputsAutoLogged inputs = new ReservoirIOInputsAutoLogged();

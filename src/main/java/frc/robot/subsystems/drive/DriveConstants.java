@@ -20,17 +20,18 @@ public class DriveConstants {
       Translation2d trackCornerToCorner,
       Translation2d bumperCornerToCorner,
       double maxLinearVelocity,
-      double maxLinearAcceleration) {
+      double maxLinearAcceleration,
+      double angularSafetyMultiplier) {
     public double driveBaseRadius() {
       return trackCornerToCorner.getNorm() * 0.5;
     }
 
     public double maxAngularVelocity() {
-      return maxLinearVelocity / driveBaseRadius();
+      return angularSafetyMultiplier * maxLinearVelocity / driveBaseRadius();
     }
 
     public double maxAngularAcceleration() {
-      return maxLinearAcceleration / driveBaseRadius();
+      return angularSafetyMultiplier * maxLinearAcceleration / driveBaseRadius();
     }
   }
 
@@ -43,13 +44,15 @@ public class DriveConstants {
             new Translation2d(0.885, 0.885),
             new Translation2d(0.9612, 0.9612),
             8.05968 * SAFETY_COMPLIANCE_MULTIPLIER,
-            17.5 * SAFETY_COMPLIANCE_MULTIPLIER);
+            17.5 * SAFETY_COMPLIANCE_MULTIPLIER,
+            SAFETY_COMPLIANCE_MULTIPLIER);
         default -> new DriveConfig(
             Units.inchesToMeters(2),
             new Translation2d(0.885, 0.885),
             new Translation2d(0.9612, 0.9612),
             5.05968,
-            14.5);
+            14.5,
+            1);
       };
 
   // --- Module Config ---
