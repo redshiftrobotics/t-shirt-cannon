@@ -5,6 +5,9 @@ import edu.wpi.first.wpilibj.Solenoid;
 import frc.robot.subsystems.pneumatics.hardwareWrappers.Transducer;
 
 public class GatewayIOHardware implements GatewayIO {
+  private static final double EMPTY_VOLTAGE = .5;
+  private static final double FULL_VOLTAGE = 4.5;
+  private static final double MAX_PSI = 160;
 
   private final Solenoid solenoid;
   private final Transducer pressureSensor;
@@ -17,7 +20,7 @@ public class GatewayIOHardware implements GatewayIO {
   @Override
   public void updateInputs(GatewayIOInputs inputs) {
     inputs.isFilling = solenoid.get();
-    inputs.tankPSI = pressureSensor.getTankPSI();
+    inputs.tankPSI = pressureSensor.getTankPSI(EMPTY_VOLTAGE, FULL_VOLTAGE, MAX_PSI);
   }
 
   @Override

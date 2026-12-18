@@ -3,6 +3,7 @@ package frc.robot.subsystems.pneumatics.gateway;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.filter.Debouncer;
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.utility.ThresholdController;
 import java.util.function.BooleanSupplier;
@@ -35,7 +36,6 @@ public class GatewayTank extends SubsystemBase { // shot tank
     backfill = false;
 
     controller = new ThresholdController();
-
     shotTable = new InterpolatingShotTable();
   }
 
@@ -44,14 +44,16 @@ public class GatewayTank extends SubsystemBase { // shot tank
     io.updateInputs(inputs);
     Logger.processInputs("GatewayTank", inputs);
 
-    if ((pressureDebouncer.calculate(controller.calculate(inputs.tankPSI))
-            && !isPaused()
-            && DriverStation.isEnabled())
-        || isBackfilling()) {
+    boolean gatewayPressureLow = pressureDebouncer.calculate(controller.calculate(inputs.tankPSI));
+    boolean gatewayFilling = gatewayPressureLow && !isPaused() && DriverStation.isEnabled();
+    if (gatewayFilling || isBackfilling()) {
       io.beganFilling();
     } else {
       io.stopFilling();
     }
+
+    SmartDashboard.putBoolean("b_gatewayPressureLow", gatewayPressureLow);
+    SmartDashboard.putBoolean("b_gatewayFilling", gatewayFilling);
   }
 
   // --- Getters ---

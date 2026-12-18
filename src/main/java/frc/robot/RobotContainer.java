@@ -116,7 +116,7 @@ public class RobotContainer {
                 new ModuleIO() {},
                 new ModuleIO() {},
                 new ModuleIO() {});
-        reservoirTank = new ReservoirTank(new ReservoirIOHardware());
+        reservoirTank = new ReservoirTank(new ReservoirIO() {});
         gatewayTank = new GatewayTank(new GatewayIOHardware(8));
         firingTube =
             new FiringTube(

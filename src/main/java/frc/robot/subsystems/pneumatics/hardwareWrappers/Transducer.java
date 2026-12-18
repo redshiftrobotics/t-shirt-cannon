@@ -27,22 +27,6 @@ public class Transducer {
   }
 
   /**
-   * Get pressure reading from analog input voltage
-   *
-   * @return pressure in psi reading from transducer
-   */
-  @Deprecated
-  public double getTankPSI() {
-    // Per what Spencer said, the voltage will range from between .5 and 4.5 volts, and the pressure
-    // will range from 0 to 150 PSI.
-    // They are linearly related, so we can use the interpolate function to get the PSI from the
-    // voltage.
-    // double volts = input.getVoltage();
-    double volts = input.getAverageVoltage();
-    return MathUtil.interpolate(0, 150, MathUtil.inverseInterpolate(.5, 4.5, volts));
-  }
-
-  /**
    * The voltage output by the transducer is linearly related to the PSI contained within the tank.
    *
    * @param emptyVoltage The voltage output by the transducer at 0 PSI.
@@ -51,6 +35,11 @@ public class Transducer {
    * @return The PSI detected in the tank.
    */
   public double getTankPSI(double emptyVoltage, double fullVoltage, double fullPSI) {
+    // The 1st version of this function was left with this comment:
+    // Per what Spencer said, the voltage will range from between .5 and 4.5 volts, and the pressure
+    // will range from 0 to 150 PSI.
+    // They are linearly related, so we can use the interpolate function to get the PSI from the
+    // voltage.
     return MathUtil.interpolate(
         0,
         fullPSI,
