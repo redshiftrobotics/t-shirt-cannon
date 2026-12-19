@@ -153,6 +153,10 @@ public class GatewayTank extends SubsystemBase { // shot tank
     targetShotDistance = shotTable.getEstimatedLaunchDistance(psi);
   }
 
+  public void clearTargetPressure() {
+    setTargetPressure(0);
+  }
+
   // --- Sim Drain ---
 
   /**
